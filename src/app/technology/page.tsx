@@ -1,44 +1,17 @@
 import type { Metadata } from "next";
 import { FlagshipPage, GoldButton, OutlineButton, PageHero } from "@/components/FlagshipShell";
 
+import { portfolio } from "@/lib/portfolio-projects";
+
 export const metadata: Metadata = {
   title: "Technology & AI | Don Matthews",
   description: "AI systems, autonomous agents, legal technology, media tools, and software platforms built by Don Matthews.",
   alternates: { canonical: "/technology" },
 };
 
-const systems = [
-  {
-    name: "BuildMyBot.App",
-    type: "AI WORKFORCE PLATFORM",
-    text: "A product centered on deploying AI workers and automating repeatable business functions through configurable agent workflows.",
-    href: "https://buildmybot.app",
-  },
-  {
-    name: "APEX",
-    type: "AUTONOMOUS AI WORKFORCE",
-    text: "A multi-agent framework focused on autonomous sourcing, orchestration, campaign execution, and eventually broader business operations.",
-    href: "/projects",
-  },
-  {
-    name: "ARIA",
-    type: "AI COWORKER",
-    text: "An agent concept combining memory, workflows, a working shell, and an operator-facing dashboard.",
-    href: "/projects",
-  },
-  {
-    name: "ChatScream",
-    type: "COMMUNICATION & STREAMING",
-    text: "A real-time communication and streaming platform with AI-assisted workflows around live media and audience interaction.",
-    href: "https://chatscream.live",
-  },
-  {
-    name: "TubeScribe",
-    type: "MEDIA INTELLIGENCE",
-    text: "Video transcription and AI-assisted media analysis for turning long-form video into searchable, reusable information.",
-    href: "https://tubescribe.donmatthews.live",
-  },
-] as const;
+const systems = portfolio.filter((project) =>
+  ["apex", "codeforge", "buildmybot", "casebuddy", "chatscream", "tubescribe", "aria"].includes(project.id),
+);
 
 const principles = [
   ["Durable data", "Production systems should retain leads, records, and operational state in durable storage—not temporary files that disappear on restart."],
@@ -54,17 +27,18 @@ export default function TechnologyPage() {
         eyebrow="TECHNOLOGY & AI"
         title="AI systems built to do work, not just talk about it."
         intro="A portfolio of autonomous-agent systems, legal technology, media tools, and production software aimed at turning AI into an operating layer for real workflows."
-        actions={<><GoldButton href="https://buildmybot.app">BuildMyBot.App</GoldButton><OutlineButton href="/projects">All Projects</OutlineButton></>}
+        actions={<><GoldButton href="/projects#apex">Explore APEX</GoldButton><OutlineButton href="/projects">All Projects</OutlineButton></>}
       />
       <section className="mx-auto max-w-7xl px-5 py-20">
         <p className="text-xs font-black tracking-[0.2em] text-[#c9a84c]">SYSTEMS</p>
         <h2 className="mt-3 text-4xl font-black sm:text-5xl">From AI coworker to autonomous workforce.</h2>
         <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {systems.map((system) => {
-            const external = system.href.startsWith("http");
+            const href = system.href ?? `/projects#${system.id}`;
+            const external = href.startsWith("https://");
             const className = "group rounded-xl border border-white/10 bg-white/[0.025] p-7 transition hover:-translate-y-1 hover:border-[#c9a84c]/35";
-            const body = <><p className="text-xs font-black tracking-[0.16em] text-[#c9a84c]">{system.type}</p><h3 className="mt-3 text-2xl font-bold">{system.name}</h3><p className="mt-4 leading-8 text-white/50">{system.text}</p><span className="mt-6 inline-block text-sm font-bold text-[#c9a84c]">Explore →</span></>;
-            return external ? <a key={system.name} href={system.href} target="_blank" rel="noopener noreferrer" className={className}>{body}</a> : <a key={system.name} href={system.href} className={className}>{body}</a>;
+            const body = <><p className="text-xs font-black tracking-[0.16em] text-[#c9a84c]">{system.category}</p><h3 className="mt-3 text-2xl font-bold">{system.name}</h3><p className="mt-4 leading-8 text-white/50">{system.description}</p><span className="mt-6 inline-block text-sm font-bold text-[#c9a84c]">Explore →</span></>;
+            return external ? <a key={system.name} href={href} target="_blank" rel="noopener noreferrer" className={className}>{body}</a> : <a key={system.name} href={href} className={className}>{body}</a>;
           })}
         </div>
       </section>
