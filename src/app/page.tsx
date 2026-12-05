@@ -8,13 +8,11 @@ import FlagshipLeadForm from "@/components/FlagshipLeadForm";
 import { LatestArticlesSection } from "@/components/LatestArticlesSection";
 import { SiteFooter } from "@/components/FlagshipShell";
 
-const projects = [
-  ["BuildMyBot.App", "AI agency in a box. Deploy an AI workforce in minutes.", "https://buildmybot.app", "LIVE"],
-  ["We The People News", "Independent investigative journalism and government accountability.", "https://wtpnews.org", "LIVE"],
-  ["Civil Rights Hub", "Resources and tools for civil-rights advocacy.", "https://civilrightshub.org", "LIVE"],
-  ["ChatScream", "AI-powered real-time communication and streaming platform.", "https://chatscream.live", "LIVE"],
-  ["TubeScribe", "Video transcription and AI-assisted media analysis.", "https://tubescribe.donmatthews.live", "BETA"],
-] as const;
+import { portfolio } from "@/lib/portfolio-projects";
+
+const projects = portfolio.slice(0, 6).flatMap((project) =>
+  project.href ? [{ ...project, href: project.href }] : [],
+);
 
 const lanes = [
   {
@@ -131,7 +129,7 @@ export default function Home() {
           </div>
 
           <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {projects.map(([title, text, href, status], index) => (
+            {projects.map(({ name: title, description: text, href, status }, index) => (
               <a
                 key={title}
                 href={href}
