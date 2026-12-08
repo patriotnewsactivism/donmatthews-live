@@ -128,6 +128,26 @@ export default function Home() {
             <Link href="/projects" className="text-sm font-black text-[#d8b85e]">View all projects →</Link>
           </div>
 
+          <div id="app-walkthrough" aria-labelledby="app-walkthrough-title" className="mt-10 scroll-mt-24 grid items-center gap-5 rounded-[1.25rem] border border-[#c9a84c]/25 bg-white/[0.025] p-4 sm:gap-8 sm:p-6 lg:grid-cols-[1fr_1.5fr]">
+            <div>
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-[#c9a84c]">Video walkthrough</p>
+              <h3 id="app-walkthrough-title" className="display-serif mt-3 text-3xl font-semibold">See the apps in action.</h3>
+              <p className="mt-3 text-sm leading-7 text-white/70">I’ll walk you through the apps, show you what they do, and explain what’s included in VIP.</p>
+              <a href="https://www.youtube.com/watch?v=FNO-Fn11-kQ" className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-[#d8b85e] underline underline-offset-4">Watch on YouTube</a>
+            </div>
+            <div className="aspect-video min-w-0 overflow-hidden rounded-xl bg-black">
+              <iframe
+                className="block h-full w-full border-0"
+                src="https://www.youtube-nocookie.com/embed/FNO-Fn11-kQ"
+                title="Don Matthews walks through his apps and VIP membership"
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allow="encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+              />
+            </div>
+          </div>
+
           <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {projects.map(({ name: title, description: text, href, status }, index) => (
               <a
