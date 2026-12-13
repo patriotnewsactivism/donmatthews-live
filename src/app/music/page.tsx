@@ -26,11 +26,43 @@ export default function MusicPage() {
         intro="The music is part of the documentary record: original songs built around accountability, public records, civil-rights conflict, named events, and the human cost behind the headlines."
         actions={
           <div className="flex flex-wrap gap-3">
-            <GoldButton href="https://badactors.online">Open BadActors.online</GoldButton>
+            <GoldButton href="#music-videos">Watch music videos</GoldButton>
+            <OutlineButton href="https://badactors.online">Open BadActors.online</OutlineButton>
             <OutlineButton href="https://www.wtpnews.org/category/music/">Music coverage at WTP News</OutlineButton>
           </div>
         }
       />
+
+      <section id="music-videos" aria-labelledby="music-videos-title" className="scroll-mt-20 border-b border-white/10 bg-[#0b0a09]">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-[#c9a84c]">WATCH</p>
+          <h2 id="music-videos-title" className="display-serif mt-4 text-4xl font-semibold tracking-[-0.035em] sm:text-6xl">Music videos</h2>
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <article id="daddy-never-said-goodbye" className="scroll-mt-20 overflow-hidden rounded-2xl border border-[#c9a84c]/25 bg-black/30">
+              <video className="block aspect-video w-full bg-black" aria-labelledby="daddy-never-said-goodbye-title" controls playsInline preload="metadata">
+                <source src="/videos/music/daddy-never-said-goodbye.mp4" type="video/mp4" />
+                Your browser does not support embedded video.
+              </video>
+              <div className="p-5 sm:p-6">
+                <p className="text-xs font-bold text-white/55">5:57</p>
+                <h3 id="daddy-never-said-goodbye-title" className="display-serif mt-2 text-2xl font-semibold">Daddy Never Said Goodbye</h3>
+                <a href="/videos/music/daddy-never-said-goodbye.mp4" className="mt-3 inline-block text-sm font-bold text-[#c9a84c]">Open video ↗</a>
+              </div>
+            </article>
+            <article id="unbroken" className="scroll-mt-20 overflow-hidden rounded-2xl border border-[#c9a84c]/25 bg-black/30">
+              <video className="block aspect-video w-full bg-black" aria-labelledby="unbroken-title" controls playsInline preload="metadata">
+                <source src="/videos/music/unbroken.mp4" type="video/mp4" />
+                Your browser does not support embedded video.
+              </video>
+              <div className="p-5 sm:p-6">
+                <p className="text-xs font-bold text-white/55">5:03</p>
+                <h3 id="unbroken-title" className="display-serif mt-2 text-2xl font-semibold">Unbroken</h3>
+                <a href="/videos/music/unbroken.mp4" className="mt-3 inline-block text-sm font-bold text-[#c9a84c]">Open video ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
 
       <section className="border-b border-white/10 bg-[radial-gradient(circle_at_15%_15%,rgba(201,168,76,0.10),transparent_32rem),#0b0a09]">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:py-24 lg:grid-cols-[.75fr_1.25fr] lg:items-center">
