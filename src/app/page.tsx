@@ -54,6 +54,44 @@ export default function Home() {
     <main className="min-h-screen w-full overflow-hidden bg-[#090807] text-[#f5eedb]">
       <DonAvatarHero />
 
+      <section
+        id="app-walkthrough"
+        aria-labelledby="app-walkthrough-title"
+        className="scroll-mt-6 border-y border-[#c9a84c]/25 bg-[radial-gradient(circle_at_15%_0%,rgba(201,168,76,0.12),transparent_36rem),#0e0c09]"
+      >
+        <div className="mx-auto max-w-7xl px-5 py-10 sm:py-16">
+          <div className="grid items-center gap-6 lg:grid-cols-[.85fr_1.55fr] lg:gap-10">
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-[#d5b45b] sm:text-xs">
+                The flagship · Video walkthrough
+              </p>
+              <h2 id="app-walkthrough-title" className="display-serif mt-3 text-4xl font-semibold leading-none tracking-[-0.035em] sm:text-5xl">
+                See what we’re building.
+              </h2>
+              <p className="mt-4 max-w-lg text-base leading-7 text-white/65">
+                Take a seven-minute tour of the projects under Don Matthews, from BuildMyBot and APEX to ChatScream, CaseBuddy, independent news, and music.
+              </p>
+              <a href="/videos/don-matthews-flagship.mp4" className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-[#d8b85e] underline underline-offset-4">
+                Open the video directly
+              </a>
+            </div>
+            <div className="aspect-video min-w-0 overflow-hidden rounded-xl border border-[#c9a84c]/20 bg-black shadow-2xl">
+              <video
+                className="block h-full w-full object-contain"
+                aria-labelledby="app-walkthrough-title"
+                poster="/images/don-matthews-flagship-poster.jpg"
+                controls
+                playsInline
+                preload="none"
+              >
+                <source src="/videos/don-matthews-flagship.mp4" type="video/mp4" />
+                <a href="/videos/don-matthews-flagship.mp4">Open the Don Matthews flagship video</a>
+              </video>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <AmericanInjusticeBanner />
 
       <section className="border-b border-[#c9a84c]/15 bg-[radial-gradient(circle_at_20%_0%,rgba(201,168,76,0.08),transparent_32rem),#0a0908]">
@@ -66,7 +104,7 @@ export default function Home() {
               </h2>
             </div>
             <p className="max-w-2xl text-base leading-8 text-white/55 sm:text-lg lg:justify-self-end">
-              American Injustice leads the site. Journalism, technology, the documentary record, and music branch from the same source-first mission instead of competing for the first screen.
+              Journalism, technology, the documentary record behind American Injustice, and music grow from the same commitment to working from the source.
             </p>
           </div>
 
@@ -126,26 +164,6 @@ export default function Home() {
               <p className="mt-4 max-w-2xl text-base leading-8 text-white/52 sm:text-lg">AI platforms, journalism tools, legal technology, communications products, and civil-rights resources.</p>
             </div>
             <Link href="/projects" className="text-sm font-black text-[#d8b85e]">View all projects →</Link>
-          </div>
-
-          <div id="app-walkthrough" aria-labelledby="app-walkthrough-title" className="mt-10 scroll-mt-24 grid items-center gap-5 rounded-[1.25rem] border border-[#c9a84c]/25 bg-white/[0.025] p-4 sm:gap-8 sm:p-6 lg:grid-cols-[1fr_1.5fr]">
-            <div>
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-[#c9a84c]">Video walkthrough</p>
-              <h3 id="app-walkthrough-title" className="display-serif mt-3 text-3xl font-semibold">See the apps in action.</h3>
-              <p className="mt-3 text-sm leading-7 text-white/70">I’ll walk you through the apps, show you what they do, and explain what’s included in VIP.</p>
-              <a href="https://www.youtube.com/watch?v=FNO-Fn11-kQ" className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-[#d8b85e] underline underline-offset-4">Watch on YouTube</a>
-            </div>
-            <div className="aspect-video min-w-0 overflow-hidden rounded-xl bg-black">
-              <iframe
-                className="block h-full w-full border-0"
-                src="https://www.youtube-nocookie.com/embed/FNO-Fn11-kQ"
-                title="Don Matthews walks through his apps and VIP membership"
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allow="encrypted-media; picture-in-picture; fullscreen"
-                allowFullScreen
-              />
-            </div>
           </div>
 
           <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
