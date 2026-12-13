@@ -52,7 +52,7 @@ export default function AllocutionVideo() {
     `&href=${encodeURIComponent(VIDEO_HREF)}&show_text=false&width=${width}&t=0`;
 
   return (
-    <section className="relative isolate overflow-hidden border-y border-white/10 bg-[#0b0b0a]">
+    <section id="allocution" aria-labelledby="allocution-title" className="relative isolate overflow-hidden border-y border-white/10 bg-[#0b0b0a]">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_80%_28%,rgba(201,168,76,0.12),transparent_38%)]" />
 
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:py-20 lg:grid-cols-[1fr_.72fr] lg:items-center lg:gap-14">
@@ -63,8 +63,8 @@ export default function AllocutionVideo() {
               On the record · On camera
             </p>
           </div>
-          <h2 className="display-serif mt-5 text-3xl font-semibold leading-[1.04] text-[#f2ead8] sm:text-5xl">
-            The allocution speech.
+          <h2 id="allocution-title" className="display-serif mt-5 text-3xl font-semibold leading-[1.04] text-[#f2ead8] sm:text-5xl">
+            My Allocution to the Federal Court on August 7, 2026
           </h2>
           <p className="mt-6 max-w-2xl text-base leading-7 text-white/62 sm:text-lg sm:leading-8">
             Delivered at the federal sentencing hearing and published in full. No edit, no summary — the statement as
@@ -88,7 +88,7 @@ export default function AllocutionVideo() {
                 scrolling="no"
                 allowFullScreen
                 allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                title="Sentencing hearing — allocution speech"
+                title="My Allocution to the Federal Court on August 7, 2026"
               />
             ) : (
               <button
