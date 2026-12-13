@@ -860,6 +860,12 @@ export default function DonAvatarHero() {
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <a
+              href="#app-walkthrough"
+              className="inline-flex rounded-lg border border-[#d8b85e] bg-[#d8b85e] px-5 py-3 text-sm font-black text-[#100d08] transition hover:-translate-y-0.5 hover:bg-[#e7cb7c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e7cb7c]"
+            >
+              Watch the flagship →
+            </a>
+            <a
               href="/american-injustice"
               className="inline-flex rounded-lg border border-[#c9a84c]/40 bg-[#c9a84c]/10 px-5 py-3 text-sm font-black text-[#e0c16b] transition hover:-translate-y-0.5 hover:bg-[#c9a84c]/15"
             >
