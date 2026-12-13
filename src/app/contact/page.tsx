@@ -16,8 +16,8 @@ export default function ContactPage() {
       <section className="mx-auto grid max-w-6xl gap-6 px-5 py-20 md:grid-cols-2 xl:grid-cols-3">
         <div className="rounded-xl border border-white/10 bg-white/[0.025] p-8">
           <p className="text-xs font-black tracking-[0.18em] text-[#c9a84c]">CALL</p>
-          <h2 className="mt-3 text-3xl font-black">Talk to Don&apos;s line</h2>
-          <p className="mt-4 leading-8 text-white/55">The official Don Matthews voice line. Ask about reporting, Civil Rights Hub, American Injustice, music, and how to support the work.</p>
+          <h2 className="mt-3 text-3xl font-black">Call We the People News</h2>
+          <p className="mt-4 leading-8 text-white/55">Call the We the People News main line and ask for Don Matthews. Barbara can connect you.</p>
           <a href={DON_VOICE_TEL} className="mt-7 inline-block font-bold text-[#c9a84c]">{DON_VOICE_DISPLAY} →</a>
         </div>
         <div className="rounded-xl border border-white/10 bg-white/[0.025] p-8">
