@@ -55,6 +55,42 @@ export default function Home() {
       <DonAvatarHero />
 
       <section
+        id="public-servants-gone-wild"
+        aria-labelledby="psgw-broadcast-title"
+        className="scroll-mt-6 border-y border-[#c9a84c]/25 bg-[#0e0c09]"
+      >
+        <div className="mx-auto grid max-w-7xl items-center gap-6 px-5 py-10 sm:py-14 lg:grid-cols-[.85fr_1.55fr] lg:gap-10">
+          <div>
+            <p className="text-[10px] font-black uppercase tracking-[0.22em] text-[#d5b45b] sm:text-xs">
+              We The People News · Public Servants Gone Wild
+            </p>
+            <h2 id="psgw-broadcast-title" className="display-serif mt-3 text-4xl font-semibold leading-none tracking-[-0.035em] sm:text-5xl">
+              Union County to Aberdeen
+            </h2>
+            <p className="mt-4 max-w-lg text-base leading-7 text-white/65">
+              Don Matthews walks through the two Mississippi encounters and why his public profanity challenge took him to federal court.
+            </p>
+            <a href="https://www.facebook.com/mattoreardon/videos/2263225977945400/" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-[#d8b85e] underline underline-offset-4">
+              Watch on Facebook →
+            </a>
+            <p className="mt-1 text-xs text-white/60">
+              If the player is unavailable here, open the original Facebook post.
+            </p>
+          </div>
+          <div className="aspect-video min-w-0 overflow-hidden rounded-xl border border-[#c9a84c]/20 bg-black shadow-2xl">
+            <iframe
+              title="Public Servants Gone Wild: Union County to Aberdeen on Facebook"
+              src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fmattoreardon%2Fvideos%2F2263225977945400%2F&width=1280&autoplay=false"
+              className="block h-full w-full border-0"
+              allow="encrypted-media; picture-in-picture; web-share"
+              allowFullScreen
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section
         id="app-walkthrough"
         aria-labelledby="app-walkthrough-title"
         className="scroll-mt-6 border-y border-[#c9a84c]/25 bg-[radial-gradient(circle_at_15%_0%,rgba(201,168,76,0.12),transparent_36rem),#0e0c09]"
