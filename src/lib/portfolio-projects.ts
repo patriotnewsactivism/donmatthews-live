@@ -17,7 +17,17 @@ export const portfolio = [
   {
     id: "chatscream", name: "ChatScream", category: "Live video", status: "LIVE BETA",
     description: "A browser-based streaming studio for independent creators and newsrooms. Availability varies by destination.",
-    href: "https://chatscream.live", action: "Visit ChatScream",
+    href: "https://chatscream.donmatthews.live", action: "Visit ChatScream",
+  },
+  {
+    id: "thinktank", name: "AI Think Tank", category: "AI debate", status: "LIVE",
+    description: "Multiple AI agents investigate, challenge, and judge a question to reach a better answer through debate.",
+    href: "https://thinktank.donmatthews.live", action: "Open AI Think Tank",
+  },
+  {
+    id: "badactors", name: "Bad Actors", category: "Documentary music", status: "LIVE",
+    description: "True stories turned into music. The Bad Actors album, videos, and releases.",
+    href: "https://badactors.donmatthews.live", action: "Visit Bad Actors",
   },
   {
     id: "casebuddy", name: "CaseBuddy", category: "Legal technology", status: "LIVE SITE",
@@ -30,9 +40,9 @@ export const portfolio = [
     href: "https://www.wtpnews.org", action: "Read We The People News",
   },
   {
-    id: "civil-rights-hub", name: "Civil Rights Hub", category: "Civic resources", status: "LIVE",
+    id: "civil-rights-hub", name: "Civil Rights Hub", category: "Civic resources", status: "OFFLINE",
     description: "Resources and tools for civil-rights advocacy.",
-    href: "https://civilrightshub.org", action: "Visit Civil Rights Hub",
+    href: null, action: null,
   },
   {
     id: "tubescribe", name: "TubeScribe", category: "Media intelligence", status: "BETA",

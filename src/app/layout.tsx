@@ -61,7 +61,7 @@ const personSchema = {
   ],
   sameAs: [
     "https://wtpnews.org",
-    "https://badactors.online",
+    "https://badactors.donmatthews.live",
   ],
 };
 

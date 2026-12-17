@@ -58,7 +58,7 @@ export default function MusicSection() {
     if (!downloadEmail) return;
     setDownloadState("loading");
     try {
-      const res = await fetch("https://badactors.online/api/subscribe", {
+      const res = await fetch("https://badactors.donmatthews.live/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: downloadEmail, source: "donmatthews.live" }),

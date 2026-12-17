@@ -30,11 +30,9 @@ export default function Footer() {
           <a href="https://buildmybot.app" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">
             BuildMyBot.App
           </a>
-          <a href="https://civilrightshub.org" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">
-            CivilRightsHub.org
-          </a>
-          <a href="https://badactors.online" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">
-            badactors.online
+          <span title="Civil Rights Hub domain is currently offline">Civil Rights Hub</span>
+          <a href="https://badactors.donmatthews.live" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">
+            badactors.donmatthews.live
           </a>
           <a href="/terms" className="hover:text-gold transition-colors">
             Terms of Service

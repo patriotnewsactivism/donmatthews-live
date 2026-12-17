@@ -10,9 +10,11 @@ import { SiteFooter } from "@/components/FlagshipShell";
 
 import { portfolio } from "@/lib/portfolio-projects";
 
-const projects = portfolio.slice(0, 6).flatMap((project) =>
-  project.href ? [{ ...project, href: project.href }] : [],
-);
+const featuredIds = ["apex", "codeforge", "buildmybot", "chatscream", "thinktank", "tubescribe", "badactors", "casebuddy", "wtpnews"];
+const projects = featuredIds.flatMap((id) => {
+  const project = portfolio.find((entry) => entry.id === id);
+  return project?.href ? [{ ...project, href: project.href }] : [];
+});
 
 const lanes = [
   {

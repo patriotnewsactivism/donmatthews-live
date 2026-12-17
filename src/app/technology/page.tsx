@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const systems = portfolio.filter((project) =>
-  ["apex", "codeforge", "buildmybot", "casebuddy", "chatscream", "tubescribe", "aria"].includes(project.id),
+  ["apex", "codeforge", "buildmybot", "casebuddy", "chatscream", "thinktank", "tubescribe", "aria"].includes(project.id),
 );
 
 const principles = [

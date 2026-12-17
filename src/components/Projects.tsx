@@ -27,14 +27,25 @@ const projects: Project[] = [
   {
     name: "Civil Rights Hub",
     description: "Legal resources and advocacy for civil rights violations.",
-    status: "LIVE",
-    link: "https://civilrightshub.org",
+    status: "IN DEVELOPMENT",
   },
   {
     name: "ChatScream",
     description: "AI-powered real-time chat platform.",
     status: "LIVE",
-    link: "https://chatscream.live",
+    link: "https://chatscream.donmatthews.live",
+  },
+  {
+    name: "AI Think Tank",
+    description: "Multiple AI agents debate a question to reach a better answer.",
+    status: "LIVE",
+    link: "https://thinktank.donmatthews.live",
+  },
+  {
+    name: "Bad Actors",
+    description: "True stories turned into music.",
+    status: "LIVE",
+    link: "https://badactors.donmatthews.live",
   },
   {
     name: "CodeForge",
