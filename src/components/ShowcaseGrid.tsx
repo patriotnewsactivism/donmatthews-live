@@ -4,7 +4,11 @@ import { pricingHref, pricingTiers, quoteHref } from "@/lib/freelance";
 import type { ShowcaseItem } from "@/lib/showcase";
 
 function ProjectPricing({ item }: { item: ShowcaseItem }) {
-  const tierId = item.id === "codeforge" ? "starter-app" : item.tierId;
+  const projectTiers: Record<string, string> = {
+    codeforge: "starter-app",
+    hudsoncountytruth: "starter-news",
+  };
+  const tierId = projectTiers[item.id] ?? item.tierId;
   const tier = pricingTiers.find((entry) => entry.id === tierId);
 
   return (
