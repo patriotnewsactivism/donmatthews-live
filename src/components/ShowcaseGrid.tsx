@@ -1,7 +1,37 @@
 import Image from "next/image";
 import Link from "next/link";
-import { pricingHref, quoteHref } from "@/lib/freelance";
+import { pricingHref, pricingTiers, quoteHref } from "@/lib/freelance";
 import type { ShowcaseItem } from "@/lib/showcase";
+
+function ProjectPricing({ item }: { item: ShowcaseItem }) {
+  const tierId = item.id === "codeforge" ? "custom-mvp" : item.tierId;
+  const tier = pricingTiers.find((entry) => entry.id === tierId);
+  const scope: Record<string, string> = {
+    "simple-website": "One-page website",
+    "small-business": "Multi-section website",
+    "quick-app": "Single-feature app",
+    "custom-mvp": "First version with accounts and saved data",
+    "full-platform": "Custom platform",
+    "ai-voice": "AI receptionist with lead capture",
+  };
+
+  return (
+    <>
+      <Link href={pricingHref(tierId)} className="inline-flex min-h-11 flex-col justify-center text-sm font-black text-[#d8b85e]">
+        <span>Get something like this →</span>
+        {tier && (
+          <span className="mt-1 text-xs font-medium leading-5 text-white/75">
+            {item.id === "codeforge" ? "First version with accounts and saved projects" : scope[tierId] ?? tier.name}
+            {" · Starting at "}<strong className="text-[#f0e6d3]">{tier.price.replace(/^from /, "")}</strong>
+          </span>
+        )}
+      </Link>
+      <Link href={quoteHref(tierId)} className="inline-flex min-h-11 items-center text-sm font-black text-white/70">
+        Request a quote →
+      </Link>
+    </>
+  );
+}
 
 export default function ShowcaseGrid({
   id,
@@ -94,12 +124,7 @@ export default function ShowcaseGrid({
                         Live link unavailable
                       </span>
                     )}
-                    <Link href={pricingHref(item.tierId)} className="inline-flex min-h-11 items-center text-sm font-black text-[#d8b85e]">
-                      Get something like this →
-                    </Link>
-                    <Link href={quoteHref(item.tierId)} className="inline-flex min-h-11 items-center text-sm font-black text-white/70">
-                      Request a quote
-                    </Link>
+                    <ProjectPricing item={item} />
                   </div>
                 </div>
               </div>
