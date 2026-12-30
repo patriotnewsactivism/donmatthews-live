@@ -51,6 +51,14 @@ export const pricingTiers = [
     group: "apps",
   },
   {
+    id: "starter-saas",
+    name: "Ready-to-go SaaS",
+    detail: "Your own branded SaaS like BuildMyBot.App",
+    price: "from $4,000",
+    timeline: "Scoped after the call",
+    group: "apps",
+  },
+  {
     id: "custom-mvp",
     name: "Custom web app or MVP",
     detail: "Accounts, data, and a working product",

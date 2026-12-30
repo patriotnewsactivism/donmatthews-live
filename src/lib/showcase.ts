@@ -42,7 +42,7 @@ export const apps: ShowcaseItem[] = [
     liveLabel: "buildmybot.app",
     screenshot: "/images/portfolio/buildmybot.png",
     screenshotAlt: "BuildMyBot homepage",
-    tierId: "ai-voice",
+    tierId: "starter-saas",
   },
   {
     id: "apex",
@@ -68,7 +68,7 @@ export const apps: ShowcaseItem[] = [
     liveLabel: "casebuddy.online",
     screenshot: "/images/portfolio/casebuddy.png",
     screenshotAlt: "CaseBuddy homepage",
-    tierId: "custom-mvp",
+    tierId: "starter-app",
   },
   {
     id: "civil-rights-hub",
