@@ -846,9 +846,9 @@ export default function DonAvatarHero() {
           <p className="text-[10px] font-black uppercase tracking-[0.22em] text-[#d5b45b] sm:text-xs">
             Don Matthews · Live
           </p>
-          <h1 className="display-serif mt-4 text-5xl font-semibold leading-[.95] tracking-[-0.035em] sm:text-7xl">
+          <h2 className="display-serif mt-4 text-5xl font-semibold leading-[.95] tracking-[-0.035em] sm:text-7xl">
             Don Matthews.
-          </h1>
+          </h2>
           <p className="mt-6 max-w-2xl text-base leading-8 text-white/60 sm:text-lg">
             Investigative journalist, builder, and author of{" "}
             <em>American Injustice</em> — speaking for himself, in his own

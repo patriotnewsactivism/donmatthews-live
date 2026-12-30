@@ -1,0 +1,95 @@
+import Image from "next/image";
+import Link from "next/link";
+import { pricingHref, quoteHref } from "@/lib/freelance";
+import type { ShowcaseItem } from "@/lib/showcase";
+
+export default function ShowcaseGrid({
+  id,
+  eyebrow,
+  title,
+  intro,
+  items,
+}: {
+  id: string;
+  eyebrow: string;
+  title: string;
+  intro: string;
+  items: ShowcaseItem[];
+}) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24 border-b border-white/10 bg-[linear-gradient(180deg,#100e0c,#090807)]">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:py-24">
+        <p className="text-[10px] font-black uppercase tracking-[0.22em] text-[#c9a84c] sm:text-xs">{eyebrow}</p>
+        <h2 id={`${id}-title`} className="display-serif mt-4 text-4xl font-semibold tracking-[-0.035em] sm:text-6xl">
+          {title}
+        </h2>
+        <p className="mt-4 max-w-3xl text-base leading-8 text-white/55 sm:text-lg">{intro}</p>
+
+        <div className="mt-10 grid gap-5 lg:grid-cols-2">
+          {items.map((item) => (
+            <article
+              key={item.id}
+              id={item.id}
+              className={`overflow-hidden rounded-[1.35rem] border bg-[linear-gradient(160deg,#14110e,#0d0b09)] ${
+                item.flagship ? "border-[#c9a84c]/45 lg:col-span-2" : "border-white/10"
+              }`}
+            >
+              <div className={`grid ${item.flagship ? "lg:grid-cols-[1.15fr_.85fr]" : ""}`}>
+                <div className="relative aspect-[16/10] bg-black">
+                  <Image
+                    src={item.screenshot}
+                    alt={item.screenshotAlt}
+                    fill
+                    sizes={item.flagship ? "(max-width: 1024px) 100vw, 60vw" : "(max-width: 1024px) 100vw, 50vw"}
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="flex flex-col p-5 sm:p-6">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {item.flagship ? (
+                      <span className="rounded-full border border-[#c9a84c]/40 bg-[#c9a84c]/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-[#e0c16b]">
+                        Flagship platform
+                      </span>
+                    ) : null}
+                    <span className="text-[10px] font-black uppercase tracking-[0.16em] text-white/35">
+                      {item.kind === "app" ? "App" : "Website"}
+                    </span>
+                  </div>
+                  <h3 className="display-serif mt-3 text-3xl font-semibold text-[#f0e6d3]">{item.name}</h3>
+                  <p className="mt-2 text-sm font-semibold leading-6 text-[#d8b85e]">{item.oneLiner}</p>
+                  <p className="mt-3 text-sm leading-7 text-white/55">{item.does}</p>
+                  <p className="mt-4 text-xs font-bold uppercase tracking-[0.14em] text-white/35">
+                    {item.tech.join(" · ")}
+                  </p>
+                  {item.note ? <p className="mt-3 text-xs leading-6 text-white/40">{item.note}</p> : null}
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center rounded-lg border border-[#c9a84c]/40 bg-[#c9a84c]/10 px-4 py-2 text-sm font-black text-[#e0c16b]"
+                      >
+                        Live: {item.liveLabel ?? "Open"} →
+                      </a>
+                    ) : (
+                      <span className="inline-flex min-h-11 items-center rounded-lg border border-white/10 px-4 py-2 text-sm font-bold text-white/40">
+                        Live link unavailable
+                      </span>
+                    )}
+                    <Link href={pricingHref(item.tierId)} className="inline-flex min-h-11 items-center text-sm font-black text-[#d8b85e]">
+                      Get something like this →
+                    </Link>
+                    <Link href={quoteHref(item.tierId)} className="inline-flex min-h-11 items-center text-sm font-black text-white/70">
+                      Request a quote
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
