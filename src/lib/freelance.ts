@@ -37,7 +37,7 @@ export const pricingTiers = [
   {
     id: "starter-app",
     name: "Starter web app",
-    detail: "One core workflow. Additional features are quoted separately.",
+    detail: "One core workflow.",
     price: "from $3,000",
     timeline: "Scoped after the call",
     group: "apps",
