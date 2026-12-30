@@ -11,6 +11,14 @@ export const pricingTiers = [
     group: "websites",
   },
   {
+    id: "starter-news",
+    name: "Starter news website",
+    detail: "Local news homepage and article pages",
+    price: "from $1,000",
+    timeline: "Scoped after the call",
+    group: "websites",
+  },
+  {
     id: "small-business",
     name: "Small business website",
     detail: "Multi-section site for a local or service business",
