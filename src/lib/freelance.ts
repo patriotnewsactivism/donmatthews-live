@@ -35,6 +35,14 @@ export const pricingTiers = [
     group: "apps",
   },
   {
+    id: "starter-app",
+    name: "Starter web app",
+    detail: "One core workflow. Additional features are quoted separately.",
+    price: "from $3,000",
+    timeline: "Scoped after the call",
+    group: "apps",
+  },
+  {
     id: "custom-mvp",
     name: "Custom web app or MVP",
     detail: "Accounts, data, and a working product",
