@@ -27,6 +27,7 @@ export default function ShowcaseGrid({
 
         {items.some((item) => item.id === "hudsoncountytruth") && (
           <div className="mt-9 rounded-2xl border border-[#c9a84c]/35 bg-[#c9a84c]/5 p-6 sm:p-9">
+            <p className="mb-5 text-xs font-bold uppercase tracking-[0.14em] text-[#e0c16b]">Fast turnaround on websites and apps</p>
             <figure>
               <blockquote className="display-serif max-w-4xl text-2xl leading-snug text-[#f0e6d3] sm:text-3xl">
                 “Don built Hudson County Truth from the ground up and had it live incredibly fast. He understood what I needed, handled the technical side so I didn’t have to, and delivered a site I’m proud to send people to.”
