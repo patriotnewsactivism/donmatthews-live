@@ -24,6 +24,7 @@ export async function forwardLeadToBuildMyBot(
   email: string,
   source: string,
   name?: string,
+  details?: Record<string, string>,
 ): Promise<LeadForwardResult> {
   const secret = process.env.PORTFOLIO_INTAKE_SECRET;
   if (!secret) {
@@ -36,7 +37,13 @@ export async function forwardLeadToBuildMyBot(
         "Content-Type": "application/json",
         "x-portfolio-secret": secret,
       },
-      body: JSON.stringify({ portfolio: true, email, name: name || "", source }),
+      body: JSON.stringify({
+        portfolio: true,
+        email,
+        name: name || "",
+        source,
+        ...(details ?? {}),
+      }),
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) {
@@ -53,12 +60,12 @@ export async function forwardLeadToBuildMyBot(
   }
 }
 
-/** Best-effort Discord ping. Failures are swallowed — never break the caller. */
-export async function notifyDiscord(text: string): Promise<void> {
+/** Best-effort Discord ping. Returns whether Discord accepted the message. */
+export async function notifyDiscord(text: string): Promise<boolean> {
   const webhook = process.env.DISCORD_WEBHOOK_URL;
-  if (!webhook) return;
+  if (!webhook) return false;
   try {
-    await fetch(webhook, {
+    const res = await fetch(webhook, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -67,7 +74,27 @@ export async function notifyDiscord(text: string): Promise<void> {
       }),
       signal: AbortSignal.timeout(5000),
     });
+    if (!res.ok) {
+      console.error("[discord] webhook post failed:", res.status);
+      return false;
+    }
+    return true;
   } catch (err) {
     console.error("[discord] webhook post failed:", err);
+    return false;
   }
+}
+
+/** Send a long Discord notice in 1,900-character parts. All parts must succeed. */
+export async function notifyDiscordComplete(text: string): Promise<boolean> {
+  const chunks: string[] = [];
+  for (let index = 0; index < text.length; index += 1900) {
+    chunks.push(text.slice(index, index + 1900));
+  }
+  if (chunks.length === 0) return false;
+  for (const chunk of chunks) {
+    const delivered = await notifyDiscord(chunk);
+    if (!delivered) return false;
+  }
+  return true;
 }

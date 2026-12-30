@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { budgetOptions, projectTypeOptions } from "@/lib/freelance";
-import { forwardLeadToBuildMyBot, notifyDiscord } from "@/lib/portfolio";
+import { forwardLeadToBuildMyBot, notifyDiscordComplete } from "@/lib/portfolio";
 
 const SUPABASE_URL =
   process.env.SUPABASE_URL || "https://evkjlnbpntimbxklnhoz.supabase.co";
@@ -35,7 +35,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Tell Don a bit more about the project" }, { status: 400 });
     }
 
-    const source = `donmatthews.live/quote/${projectType}`;
+    const source = `donmatthews.live/quote/${projectType}|${budget}|${message}`.slice(0, 500);
     const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
     const supabaseKey = serviceKey || SUPABASE_PUBLISHABLE_KEY;
     let durable = false;
@@ -65,7 +65,11 @@ export async function POST(request: Request) {
       console.error("[quote] durable event insert error:", error);
     }
 
-    const crm = await forwardLeadToBuildMyBot(email, source, name);
+    const crm = await forwardLeadToBuildMyBot(email, source, name, {
+      budget,
+      message,
+      projectType,
+    });
     if (!crm.forwarded) {
       console.error("[quote] CRM sync failed:", crm.error);
     }
@@ -81,10 +85,9 @@ export async function POST(request: Request) {
       crm.forwarded ? `CRM lead ${crm.leadId ?? "created"}.` : `CRM: ${crm.error}`,
     ].join("\n");
 
-    await notifyDiscord(discordText);
-    const recovered = Boolean(process.env.DISCORD_WEBHOOK_URL);
+    const discordDelivered = await notifyDiscordComplete(discordText);
 
-    if (!durable && !crm.forwarded && !recovered) {
+    if (!durable && !crm.forwarded && !discordDelivered) {
       return NextResponse.json({ error: "Quote requests are temporarily unavailable" }, { status: 503 });
     }
 

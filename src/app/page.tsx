@@ -54,7 +54,7 @@ const lanes = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen w-full overflow-hidden bg-[#090807] text-[#f5eedb]">
+    <main className="min-h-screen w-full overflow-x-clip bg-[#090807] text-[#f5eedb]">
       <SiteHeader />
       <HireHero />
       <DonAvatarHero />

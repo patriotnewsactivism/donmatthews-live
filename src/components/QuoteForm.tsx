@@ -22,10 +22,11 @@ export default function QuoteForm() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const formElement = event.currentTarget;
     setStatus("saving");
     setMessage("Sending your quote request…");
 
-    const form = new FormData(event.currentTarget);
+    const form = new FormData(formElement);
     const payload = {
       name: String(form.get("name") || "").trim(),
       email: String(form.get("email") || "").trim(),
@@ -42,7 +43,7 @@ export default function QuoteForm() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Unable to send your request");
-      event.currentTarget.reset();
+      formElement.reset();
       setStatus("saved");
       setMessage("Got it. Don will follow up with a quote.");
     } catch (error) {

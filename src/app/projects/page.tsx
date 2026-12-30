@@ -41,6 +41,12 @@ export default function ProjectsPage() {
               <span className="mt-5 inline-block font-bold text-[#d9bc68]">Open →</span>
             </a>
           ))}
+          <article id="aria" className="scroll-mt-24 rounded-xl border border-white/10 bg-white/[0.025] p-6">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#d9bc68]">AI coworker</p>
+            <h3 className="mt-4 text-2xl font-bold">ARIA</h3>
+            <p className="mt-3 leading-7 text-white/65">An AI coworker concept with memory, a working shell, and an operator dashboard.</p>
+            <p className="mt-5 text-sm font-bold text-white/40">In development</p>
+          </article>
         </div>
       </section>
     </FlagshipPage>
