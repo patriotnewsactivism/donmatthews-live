@@ -24,6 +24,7 @@ export function SiteHeader() {
             <span>
               <span className="block text-[13px] font-black tracking-[0.16em] text-[#d4b75d] transition group-hover:text-[#ead37e] sm:text-sm sm:tracking-[0.19em]">DON MATTHEWS</span>
               <span className="mt-0.5 block text-[8px] font-bold tracking-[0.22em] text-white/28">WEB & APP DEVELOPER</span>
+              <span className="mt-0.5 block whitespace-nowrap text-[8px] font-bold uppercase tracking-[0.12em] text-[#d4b75d]">Branding Extraordinaire</span>
             </span>
           </Link>
 
