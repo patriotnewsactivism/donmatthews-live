@@ -25,6 +25,22 @@ export default function ShowcaseGrid({
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-8 text-white/55 sm:text-lg">{intro}</p>
 
+        {items.some((item) => item.id === "hudsoncountytruth") && (
+          <div className="mt-9 rounded-2xl border border-[#c9a84c]/35 bg-[#c9a84c]/5 p-6 sm:p-9">
+            <figure>
+              <blockquote className="display-serif max-w-4xl text-2xl leading-snug text-[#f0e6d3] sm:text-3xl">
+                “Don built Hudson County Truth from the ground up and had it live incredibly fast. He understood what I needed, handled the technical side so I didn’t have to, and delivered a site I’m proud to send people to.”
+              </blockquote>
+              <figcaption className="mt-5 text-sm leading-6 text-white/75">
+                <strong className="text-[#e0c16b]">Leroy Truth</strong> · Hudson County Truth and Leroy Truth Investigations
+              </figcaption>
+            </figure>
+            <p className="mt-5 border-t border-white/10 pt-4 text-sm text-white/75">
+              Also in Don’s portfolio — <a href="https://www.freepresspass.com/" className="font-bold text-[#e0c16b] underline underline-offset-4">FreePressPass.com</a>, a press pass generator for independent journalists.
+            </p>
+          </div>
+        )}
+
         <div className="mt-10 grid gap-5 lg:grid-cols-2">
           {items.map((item) => (
             <article
