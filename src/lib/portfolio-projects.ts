@@ -42,7 +42,7 @@ export const portfolio = [
   {
     id: "civil-rights-hub", name: "Civil Rights Hub", category: "Civic resources", status: "LIVE",
     description: "Resources and tools for civil-rights advocacy.",
-    href: "https://civilrightshub-wtpnews.netlify.app", action: "Open Civil Rights Hub",
+    href: "https://hub.donmatthews.live", action: "Open Civil Rights Hub",
   },
   {
     id: "tubescribe", name: "TubeScribe", category: "Media intelligence", status: "LIVE",
