@@ -10,10 +10,7 @@ function ProjectPricing({ item }: { item: ShowcaseItem }) {
   return (
     <>
       <Link href={pricingHref(tierId)} className="inline-flex min-h-11 flex-col justify-center text-sm font-black text-[#d8b85e]">
-        <span>Get something like this{tier ? ` starting at ${tier.price.replace(/^from /, "")}` : ""} →</span>
-        {item.id === "codeforge" && (
-          <span className="mt-1 text-xs font-medium leading-5 text-white/75">Additional features quoted separately.</span>
-        )}
+        <span>Get something like this{tier ? ` for as low as ${tier.price.replace(/^from /, "")}` : ""} →</span>
       </Link>
       <Link href={quoteHref(tierId)} className="inline-flex min-h-11 items-center text-sm font-black text-white/70">
         Request a quote →
