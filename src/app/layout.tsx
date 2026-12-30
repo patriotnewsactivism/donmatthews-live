@@ -10,9 +10,9 @@ const editorial = Cormorant_Garamond({
   weight: ["500", "600", "700"],
 });
 
-const title = "Don Matthews | Journalist, Builder, Author & Artist";
+const title = "Don Matthews — Web & App Developer | Websites from $500";
 const description =
-  "Official site of Don Matthews — investigative journalist, AI builder, civil-rights advocate, songwriter, and author of American Injustice.";
+  "Hire Don Matthews to build your website or app. Freelance sites from $500, custom web apps, AI chatbots, voice agents, and full platforms. 50% deposit, 50% at launch.";
 
 export const metadata: Metadata = {
   title,
@@ -28,10 +28,10 @@ export const metadata: Metadata = {
     siteName: "Don Matthews",
     images: [
       {
-        url: "/images/portrait-bw.jpg",
-        width: 960,
-        height: 960,
-        alt: "Don Matthews portrait",
+        url: "/images/og-freelance.png",
+        width: 1200,
+        height: 630,
+        alt: "Don Matthews — Web and App Developer",
       },
     ],
     type: "website",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/images/portrait-bw.jpg"],
+    images: ["/images/og-freelance.png"],
   },
 };
 
@@ -51,10 +51,13 @@ const personSchema = {
   url: "https://donmatthews.live",
   image: "https://donmatthews.live/images/portrait-bw.jpg",
   description,
+  jobTitle: "Web and App Developer",
   knowsAbout: [
-    "Investigative journalism",
+    "Web development",
+    "App development",
     "Artificial intelligence",
     "Software development",
+    "Investigative journalism",
     "Civil rights advocacy",
     "Music production",
     "American Injustice",

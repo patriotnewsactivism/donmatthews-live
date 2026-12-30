@@ -5,14 +5,14 @@ export const portfolio = [
     href: "https://apex.donmatthews.live", action: "Open APEX",
   },
   {
-    id: "codeforge", name: "CodeForge", category: "Developer tools", status: "LIVE PREVIEW",
-    description: "A browser-based AI development workspace with multi-model coding, live previews, and a Grok-powered judging option for comparing outputs.",
+    id: "codeforge", name: "CodeForge V2", category: "Developer tools", status: "LIVE",
+    description: "A browser-based AI development workspace with multi-model coding, live previews, and autonomous agents.",
     href: "https://code.donmatthews.live", action: "Open CodeForge",
   },
   {
     id: "buildmybot", name: "BuildMyBot.App", category: "Customer support", status: "LIVE SITE",
     description: "A white-label platform for building website chatbots and voice agents around a business’s own knowledge and workflows.",
-    href: "https://buildmybot.app", action: "Visit BuildMyBot.App",
+    href: "https://www.buildmybot.app", action: "Visit BuildMyBot.App",
   },
   {
     id: "chatscream", name: "ChatScream", category: "Live video", status: "LIVE BETA",
@@ -40,14 +40,24 @@ export const portfolio = [
     href: "https://www.wtpnews.org", action: "Read We The People News",
   },
   {
-    id: "civil-rights-hub", name: "Civil Rights Hub", category: "Civic resources", status: "OFFLINE",
+    id: "civil-rights-hub", name: "Civil Rights Hub", category: "Civic resources", status: "LIVE",
     description: "Resources and tools for civil-rights advocacy.",
-    href: null, action: null,
+    href: "https://civilrightshub-wtpnews.netlify.app", action: "Open Civil Rights Hub",
   },
   {
-    id: "tubescribe", name: "TubeScribe", category: "Media intelligence", status: "BETA",
+    id: "tubescribe", name: "TubeScribe", category: "Media intelligence", status: "LIVE",
     description: "YouTube transcription and AI-assisted media analysis.",
     href: "https://tubescribe.donmatthews.live", action: "Visit TubeScribe",
+  },
+  {
+    id: "giveagallon", name: "Give-A-Gallon", category: "Donation platform", status: "LIVE",
+    description: "Donation and payout platform for activists, journalists, and veterans.",
+    href: "https://www.giveagallon.org", action: "Visit Give-A-Gallon",
+  },
+  {
+    id: "repofinisher", name: "RepoFinisher", category: "Developer tools", status: "LIVE",
+    description: "Scores unfinished repositories and drives them to done with draft pull requests.",
+    href: "https://portfolio.donmatthews.live", action: "Open RepoFinisher",
   },
   {
     id: "aria", name: "ARIA", category: "AI coworker", status: "IN DEVELOPMENT",

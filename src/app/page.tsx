@@ -1,20 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import AmericanInjusticeBanner from "@/components/AmericanInjusticeBanner";
 import DonAvatarHero from "@/components/DonAvatarHero";
 import AllocutionVideo from "@/components/AllocutionVideo";
 import CaughtRedHandedVideo from "@/components/CaughtRedHandedVideo";
 import FlagshipLeadForm from "@/components/FlagshipLeadForm";
+import FreelanceFAQ from "@/components/FreelanceFAQ";
+import HireHero from "@/components/HireHero";
+import PricingSection from "@/components/PricingSection";
+import ProcessSection from "@/components/ProcessSection";
+import QuoteForm from "@/components/QuoteForm";
+import ShowcaseGrid from "@/components/ShowcaseGrid";
+import Testimonials from "@/components/Testimonials";
 import { LatestArticlesSection } from "@/components/LatestArticlesSection";
-import { SiteFooter } from "@/components/FlagshipShell";
-
-import { portfolio } from "@/lib/portfolio-projects";
-
-const featuredIds = ["apex", "codeforge", "buildmybot", "chatscream", "thinktank", "tubescribe", "badactors", "casebuddy", "wtpnews"];
-const projects = featuredIds.flatMap((id) => {
-  const project = portfolio.find((entry) => entry.id === id);
-  return project?.href ? [{ ...project, href: project.href }] : [];
-});
+import { SiteFooter, SiteHeader } from "@/components/FlagshipShell";
+import { apps, moreWork, websites } from "@/lib/showcase";
 
 const lanes = [
   {
@@ -54,7 +55,55 @@ const lanes = [
 export default function Home() {
   return (
     <main className="min-h-screen w-full overflow-hidden bg-[#090807] text-[#f5eedb]">
+      <SiteHeader />
+      <HireHero />
       <DonAvatarHero />
+
+      <ShowcaseGrid
+        id="work"
+        eyebrow="APPS"
+        title="Apps and platforms Don has built."
+        intro="Live products with screenshots, what they do, and the stack behind them. Each card links to a matching quote."
+        items={apps}
+      />
+
+      <ShowcaseGrid
+        id="websites"
+        eyebrow="WEBSITES"
+        title="Websites for newsrooms, tools, and businesses."
+        intro="Client and news sites, kept separate from the app portfolio so you can see the kind of site you can hire Don to build."
+        items={websites}
+      />
+
+      <section className="border-b border-white/10 bg-[#0b0a09]">
+        <div className="mx-auto max-w-7xl px-5 py-12">
+          <p className="text-[10px] font-black uppercase tracking-[0.22em] text-[#c9a84c] sm:text-xs">MORE WORK</p>
+          <h2 className="display-serif mt-3 text-3xl font-semibold sm:text-4xl">Also live.</h2>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {moreWork.map((item) => (
+              <a
+                key={item.id}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-[1.2rem] border border-white/10 bg-white/[0.025] p-5 transition hover:border-[#c9a84c]/35"
+              >
+                <h3 className="text-xl font-bold text-[#f0e6d3]">{item.name}</h3>
+                <p className="mt-2 text-sm leading-7 text-white/50">{item.description}</p>
+                <span className="mt-4 inline-block text-sm font-black text-[#d8b85e]">Open →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <PricingSection />
+      <ProcessSection />
+      <Testimonials />
+      <Suspense fallback={<div id="quote" className="px-5 py-16 text-center text-white/50">Loading quote form…</div>}>
+        <QuoteForm />
+      </Suspense>
+      <FreelanceFAQ />
 
       <section
         id="app-walkthrough"
@@ -153,39 +202,6 @@ export default function Home() {
                 </Link>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-white/10 bg-[linear-gradient(180deg,#100e0c,#090807)]">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:py-24">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-[#c9a84c] sm:text-xs">VENTURES</p>
-              <h2 className="display-serif mt-4 text-4xl font-semibold tracking-[-0.035em] sm:text-6xl">Built to work.</h2>
-              <p className="mt-4 max-w-2xl text-base leading-8 text-white/52 sm:text-lg">AI platforms, journalism tools, legal technology, communications products, and civil-rights resources.</p>
-            </div>
-            <Link href="/projects" className="text-sm font-black text-[#d8b85e]">View all projects →</Link>
-          </div>
-
-          <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {projects.map(({ name: title, description: text, href, status }, index) => (
-              <a
-                key={title}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group min-h-[220px] rounded-[1.25rem] border border-white/9 bg-[linear-gradient(145deg,rgba(255,255,255,0.035),rgba(255,255,255,0.01))] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#c9a84c]/38"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <span className="text-[9px] font-black uppercase tracking-[0.18em] text-[#c9a84c]">{status}</span>
-                  <span className="text-xs font-black text-white/15">0{index + 1}</span>
-                </div>
-                <h3 className="display-serif mt-9 text-2xl font-semibold text-[#f0e5d1]">{title}</h3>
-                <p className="mt-3 max-w-md text-sm leading-7 text-white/48">{text}</p>
-                <span className="mt-6 inline-block text-sm font-black text-[#d5b45b] transition group-hover:translate-x-1">Visit project →</span>
-              </a>
-            ))}
           </div>
         </div>
       </section>

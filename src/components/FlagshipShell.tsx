@@ -3,14 +3,14 @@ import type { ReactNode } from "react";
 import { DON_VOICE_DISPLAY, DON_VOICE_TEL } from "@/lib/voice";
 
 const nav = [
+  ["Work", "/#work"],
+  ["Websites", "/#websites"],
+  ["Pricing", "/pricing"],
   ["About", "/about"],
   ["Projects", "/projects"],
-  ["Technology", "/technology"],
   ["American Injustice", "/american-injustice"],
   ["Music", "/music"],
   ["Press", "/press"],
-  ["Updates", "/updates"],
-  ["Support", "/support"],
   ["Contact", "/contact"],
 ] as const;
 
@@ -23,14 +23,15 @@ export function SiteHeader() {
             <span className="grid h-9 w-9 place-items-center rounded-lg border border-[#c9a84c]/35 bg-[linear-gradient(145deg,rgba(201,168,76,0.14),rgba(201,168,76,0.02))] text-[11px] font-black tracking-[0.08em] text-[#d9bd65] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition group-hover:border-[#c9a84c]/65">DM</span>
             <span>
               <span className="block text-[13px] font-black tracking-[0.16em] text-[#d4b75d] transition group-hover:text-[#ead37e] sm:text-sm sm:tracking-[0.19em]">DON MATTHEWS</span>
-              <span className="mt-0.5 block text-[8px] font-bold tracking-[0.22em] text-white/28">OFFICIAL FLAGSHIP</span>
+              <span className="mt-0.5 block text-[8px] font-bold tracking-[0.22em] text-white/28">WEB & APP DEVELOPER</span>
             </span>
           </Link>
 
           <nav className="hidden flex-wrap items-center justify-end gap-x-3.5 gap-y-2 text-[12px] font-medium text-white/48 lg:flex xl:gap-x-4 xl:text-[13px]">
             {nav.map(([label, href]) => (
-              <Link key={href} href={href} className={label === "Support" ? "rounded-full border border-[#c9a84c]/30 bg-[#c9a84c]/[0.055] px-3 py-1.5 font-bold text-[#d4b75d] transition hover:border-[#c9a84c]/60 hover:bg-[#c9a84c]/10" : "transition hover:text-white"}>{label}</Link>
+              <Link key={href} href={href} className="transition hover:text-white">{label}</Link>
             ))}
+            <Link href="/#quote" className="rounded-full border border-[#c9a84c]/30 bg-[#c9a84c]/[0.055] px-3 py-1.5 font-bold text-[#d4b75d] transition hover:border-[#c9a84c]/60 hover:bg-[#c9a84c]/10">Get a quote</Link>
           </nav>
 
           <details className="relative z-[60] lg:hidden [&>summary::-webkit-details-marker]:hidden">
@@ -43,6 +44,7 @@ export function SiteHeader() {
                     <span className="mr-2 text-[10px] font-black text-[#d0ae50]">{String(index + 1).padStart(2, "0")}</span>{label}
                   </Link>
                 ))}
+                <Link href="/#quote" className="col-span-2 rounded-xl border border-[#c9a84c]/30 bg-[#c9a84c]/10 px-3 py-3 text-center text-sm font-black text-[#d7b957]">Get a quote</Link>
               </div>
             </div>
           </details>
@@ -63,7 +65,7 @@ export function SiteFooter() {
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-[#c9a84c]/25 bg-[#c9a84c]/[0.045] text-[11px] font-black text-[#c9a84c]">DM</span>
           <div>
             <p className="font-black tracking-[0.16em] text-[#c9a84c]">DON MATTHEWS</p>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-white/42">Journalism, technology, <em>American Injustice</em>, documentary music, and the public record.</p>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-white/42">Websites and apps for clients, plus journalism, <em>American Injustice</em>, documentary music, and the public record.</p>
           </div>
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/45">
@@ -71,6 +73,8 @@ export function SiteFooter() {
           <Link href="/updates" className="hover:text-white">Updates</Link>
           <Link href="/privacy-policy" className="hover:text-white">Privacy</Link>
           <Link href="/terms" className="hover:text-white">Terms</Link>
+          <Link href="/pricing" className="hover:text-white">Pricing</Link>
+          <Link href="/#quote" className="hover:text-white">Get a quote</Link>
           <Link href="/contact" className="hover:text-white">Contact</Link>
         </div>
       </div>
